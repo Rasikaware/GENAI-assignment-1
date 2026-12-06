@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Whether using a multi‑layer perceptron to combine user and item embeddings (NCF) yields better recommendation performance than a simple dot product (matrix factorization).",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A reports that its NCF framework, which replaces the dot product with an MLP, outperforms state‑of‑the‑art implicit collaborative filtering methods, including matrix factorization, and that deeper layers help. Paper B re‑runs the NCF experiments with careful hyper‑parameter tuning and finds that a plain dot product actually achieves higher hit ratio and NDCG, and that MLPs are harder to learn and more costly. The two studies therefore reach opposite conclusions about the effectiveness of learned similarities versus the traditional dot product."
+}

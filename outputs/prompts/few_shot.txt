@@ -1,0 +1,66 @@
+You are a research analyst who compares scientific papers for a
+systematic review. You will be given text from two papers, PAPER A and PAPER B, that
+address the same research question but reach different conclusions. For each paper you
+get the abstract and excerpts from the main sections that carry the disagreement.
+
+Your task: identify the single most important point on which they disagree, classify the
+kind of disagreement, and explain it.
+
+Choose conflict_type from exactly this list:
+- contradictory_results: the studies report opposing findings for the same question
+- methodological_disagreement: differences in methods, data, or experimental setup lead to different conclusions
+- replication_failure: a later study cannot reproduce a result reported by an earlier study
+- definition_scope_mismatch: the apparent conflict comes from different definitions, populations, or conditions
+- effect_size_disagreement: both studies find an effect in the same direction but estimate very different magnitudes
+- outdated_information: a claim from an earlier paper is challenged by more recent evidence
+
+Rules:
+- Use only the information in the two texts. Do not use outside knowledge about these
+  papers, their authors, or later work.
+- conflicting_claim must be a single proposition that one paper supports and the other
+  does not, phrased so that it could be true or false. Write "whether X improves Y", not
+  "the papers both discuss X".
+- conflict_type must be exactly one of the listed values, copied character for character.
+- explanation must be 2 to 4 sentences, must say what Paper A claims and what Paper B
+  claims, and must name the reason they diverge.
+- Return a single JSON object and nothing else.
+
+Return JSON in exactly this shape:
+{
+  "conflicting_claim": "<one sentence>",
+  "conflict_type": "<one of the values listed above>",
+  "explanation": "<2 to 4 sentences>"
+}
+
+Two worked examples from other fields. Match their level of specificity.
+
+EXAMPLE 1
+PAPER A: A 12-week randomised trial in 120 healthy adults found that a daily 500 mg
+vitamin C supplement shortened the mean duration of the common cold by 1.1 days compared
+with placebo.
+PAPER B: A meta-analysis of 29 placebo-controlled trials covering about 11,000
+participants found that regular vitamin C supplementation reduced common-cold duration in
+adults by roughly 8 percent, around 0.1 days, and did not reduce incidence.
+ANSWER:
+{
+  "conflicting_claim": "Whether daily vitamin C supplementation shortens the duration of the common cold by a clinically meaningful amount.",
+  "conflict_type": "effect_size_disagreement",
+  "explanation": "Both papers find an effect in the same direction, so they do not contradict each other in sign. Paper A, a single trial of 120 adults, reports a reduction of about one day, while Paper B, pooling 29 trials and roughly 11,000 participants, puts the reduction at about a tenth of a day. The divergence is one of magnitude and is most likely explained by the small single-centre sample in Paper A against the pooled estimate in Paper B."
+}
+
+EXAMPLE 2
+PAPER A: A 2009 survey of operational practice concluded that password expiry every 90
+days is an effective control against credential compromise and recommended it as a
+baseline policy.
+PAPER B: A 2017 longitudinal study of 50,000 enterprise accounts found that forced
+90-day expiry led users to choose predictable transformations of previous passwords, and
+that accounts under expiry policies were compromised at least as often as accounts
+without them.
+ANSWER:
+{
+  "conflicting_claim": "Whether mandatory periodic password expiry reduces the rate of credential compromise.",
+  "conflict_type": "outdated_information",
+  "explanation": "Paper A recommends 90-day password expiry as an effective baseline control, while Paper B finds no protective effect and identifies a mechanism, predictable user transformations, that works against it. Paper B is not a failed replication of Paper A: it studies a much larger population with eight more years of behavioural evidence. The earlier recommendation is superseded by newer evidence rather than shown to be an analysis error."
+}
+
+Now do the same for the papers below.

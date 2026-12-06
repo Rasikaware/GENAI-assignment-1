@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Whether large language models exhibit true emergent abilities that appear only at a critical scale.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A reports that performance on many tasks jumps sharply from near‑random to well above random once a model reaches a certain size, interpreting this as evidence of emergent abilities. Paper B shows that the same tasks, when evaluated with linear or continuous metrics, display smooth, predictable improvements with scale, arguing that the apparent jumps are artifacts of metric choice. The disagreement therefore centers on the existence of genuine emergent behavior versus a methodological explanation for the observed sharpness."
+}

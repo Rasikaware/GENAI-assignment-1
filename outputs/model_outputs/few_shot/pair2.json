@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Whether attention weights can be used as meaningful explanations for model predictions.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A concludes that attention weights do not provide reliable explanations, citing weak correlation with feature‑importance measures and the existence of alternative heatmaps that yield the same prediction. Paper B argues that attention can be explanatory when evaluated with a different set of tests—uniform baselines, variance calibration, diagnostic models, and adversarial training—and shows that under these conditions attention distributions are informative. The divergence stems from the different experimental designs and definitions of explanation used by the two studies."
+}

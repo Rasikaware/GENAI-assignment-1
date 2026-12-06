@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Whether MLP-based neural collaborative filtering improves recommendation performance over matrix factorization",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A reports that replacing the inner product with a multi‑layer perceptron (NCF) yields significant gains over state‑of‑the‑art matrix factorization, especially with deeper layers. Paper B, re‑evaluating the same datasets, finds that a properly tuned dot product actually outperforms the learned MLP similarity and that MLPs are difficult to train and costly. The divergence stems from different experimental setups and hyper‑parameter choices, leading each study to opposite conclusions about the benefit of MLPs in collaborative filtering."
+}

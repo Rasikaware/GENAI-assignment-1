@@ -1,0 +1,23 @@
+{
+  "pair_id": "Rawat-pair1",
+  "domain": "computer science / machine learning",
+  "paper_a": {
+    "title": "Emergent Abilities of Large Language Models",
+    "authors": "Jason Wei, Yi Tay, Rishi Bommasani, Colin Raffel, Barret Zoph, Sebastian Borgeaud, Dani Yogatama, Maarten Bosma, Denny Zhou, Donald Metzler, Ed H. Chi, Tatsunori Hashimoto, Oriol Vinyals, Percy Liang, Jeff Dean, William Fedus",
+    "year": 2022,
+    "venue": "TMLR 2022",
+    "doi_or_url": "https://arxiv.org/abs/2206.07682"
+  },
+  "paper_b": {
+    "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+    "authors": "Rylan Schaeffer, Brando Miranda, Sanmi Koyejo",
+    "year": 2023,
+    "venue": "NeurIPS 2023",
+    "doi_or_url": "https://arxiv.org/abs/2304.15004"
+  },
+  "conflicting_claim": "Whether the abrupt, hard-to-extrapolate performance jumps that large language models show on certain tasks beyond a scale threshold reflect a genuine change in model capability, or are produced by the discontinuous metric used to score the model's outputs.",
+  "conflict_type": "measurement_artifact_dispute",
+  "evidence_a": "Section 2 and Figures 2-3: an ability is called emergent if it is absent in smaller models and present in larger ones; across few-shot prompted tasks accuracy stays near random until a training-FLOPs threshold and then rises sharply, which the authors argue cannot be extrapolated from smaller models.",
+  "evidence_b": "Sections 3-5: holding model outputs fixed and varying only the metric, discontinuous metrics (exact match, multiple-choice grade) produce sharp jumps while continuous metrics (token edit distance, Brier score) produce smooth curves; a BIG-Bench meta-analysis shows claimed emergent abilities cluster on a few discontinuous metrics, and the same apparent emergence is induced in vision networks by metric choice alone.",
+  "explanation": "The two papers do not disagree about the raw measurements: both observe near-random scores on these tasks for small models and sharply higher scores for large ones. They disagree about where the sharpness comes from. Paper A locates it in the model, treating the jump as a capability that is absent below a training-FLOPs threshold and present above it, and therefore not predictable from smaller models. Paper B locates it in the measurement, arguing that an all-or-nothing metric such as exact match converts a smooth, gradual improvement in per-token likelihood into a step, since the same model outputs yield smooth curves when re-scored with a continuous metric. The conflict is thus about measurement validity rather than about model behaviour, and it is decidable without training anything new: re-score the existing predictions under continuous metrics and check whether the claimed emergence survives."
+}

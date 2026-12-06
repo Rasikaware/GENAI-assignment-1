@@ -1,0 +1,23 @@
+{
+  "pair_id": "Rawat-pair3",
+  "domain": "computer science / recommender systems",
+  "paper_a": {
+    "title": "Neural Collaborative Filtering",
+    "authors": "Xiangnan He, Lizi Liao, Hanwang Zhang, Liqiang Nie, Xia Hu, Tat-Seng Chua",
+    "year": 2017,
+    "venue": "WWW 2017",
+    "doi_or_url": "https://arxiv.org/abs/1708.05031"
+  },
+  "paper_b": {
+    "title": "Neural Collaborative Filtering vs. Matrix Factorization Revisited",
+    "authors": "Steffen Rendle, Walid Krichene, Li Zhang, John Anderson",
+    "year": 2020,
+    "venue": "RecSys 2020",
+    "doi_or_url": "https://arxiv.org/abs/2005.09683"
+  },
+  "conflicting_claim": "Whether replacing the inner product with an MLP that learns the user-item similarity function improves implicit-feedback recommendation accuracy over a dot-product model whose hyperparameters have been tuned with equal care.",
+  "conflict_type": "baseline_calibration_failure",
+  "evidence_a": "Sections 3-4: NCF replaces matrix factorization's inner product with an MLP that learns the interaction function, and NeuMF reports higher HR@10 and NDCG@10 than eALS and BPR on MovieLens-1M and Pinterest under a leave-one-out protocol with 99 sampled negatives.",
+  "evidence_b": "Sections 3-5: re-running the same two datasets and the same leave-one-out protocol but selecting the dot-product baseline's hyperparameters properly, tuned matrix factorization outperforms NeuMF on both HR@10 and NDCG@10; an MLP also needs many parameters and examples to approximate even a plain dot product, and MLP similarities are too expensive for production retrieval.",
+  "explanation": "Paper B re-runs Paper A on the same two datasets under the same leave-one-out protocol, and Paper A's own numbers largely reproduce. What does not survive is the comparison: once the dot-product baseline receives the same hyperparameter search effort as the neural model, tuned matrix factorization overtakes NeuMF on both HR@10 and NDCG@10, so the reported advantage is attributed to an undertuned baseline rather than to the learned similarity function. Paper B reinforces this with a capacity argument, that an MLP needs many parameters and training examples to approximate even a plain dot product, and with a deployment argument, that MLP similarities preclude the efficient maximum-inner-product search production retrieval depends on. The conflict therefore concerns the validity of a comparative claim rather than the repeatability of the experiments, and the decisive variable is how much tuning each model was given."
+}

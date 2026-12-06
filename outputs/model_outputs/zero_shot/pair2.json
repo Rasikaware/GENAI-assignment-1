@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Whether attention weights provide meaningful explanations for model predictions.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A reports that attention weights are weakly correlated with feature‑importance measures and that counterfactual attention distributions can yield the same predictions, concluding that attention does not provide reliable explanations. Paper B presents alternative tests and finds that attention distributions can be useful for explanation, arguing that the earlier claim is not supported. The divergence stems from differing experimental designs and definitions of what constitutes an explanation."
+}

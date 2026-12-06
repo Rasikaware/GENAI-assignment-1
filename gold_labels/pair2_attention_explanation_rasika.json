@@ -1,0 +1,23 @@
+{
+  "pair_id": "Rawat-pair2",
+  "domain": "computer science / NLP, interpretability",
+  "paper_a": {
+    "title": "Attention is not Explanation",
+    "authors": "Sarthak Jain, Byron C. Wallace",
+    "year": 2019,
+    "venue": "NAACL 2019",
+    "doi_or_url": "https://arxiv.org/abs/1902.10186"
+  },
+  "paper_b": {
+    "title": "Attention is not not Explanation",
+    "authors": "Sarah Wiegreffe, Yuval Pinter",
+    "year": 2019,
+    "venue": "EMNLP 2019",
+    "doi_or_url": "https://arxiv.org/abs/1908.04626"
+  },
+  "conflicting_claim": "Whether the attention weights of a trained neural NLP model can be treated as a faithful explanation of its prediction, which turns on whether an explanation must be the only weighting consistent with that prediction or may be one of several defensible accounts of it.",
+  "conflict_type": "construct_definition_disagreement",
+  "evidence_a": "Sections 4.1-4.2: across classification, QA and NLI datasets attention weights correlate only weakly (low Kendall tau) with gradient-based and leave-one-out feature importance, and counterfactual attention distributions can be constructed per instance that differ maximally from the learned ones yet leave the prediction essentially unchanged.",
+  "evidence_b": "Sections 3-6: a uniform-attention baseline shows attention is not even necessary on several of the same datasets, so a per-instance adversary proves little there; multiple seeds calibrate ordinary training variance; a diagnostic classifier on frozen attention shows the distributions do carry task information; and adversarial attention trained end-to-end performs poorly on that diagnostic.",
+  "explanation": "Neither paper seriously contests the other's measurements; the dispute is over what the claim 'attention is explanation' asserts and what would refute it. Paper A treats faithfulness as requiring uniqueness: if an alternative attention distribution can be constructed for the same instance that leaves the prediction essentially unchanged, the learned weights cannot be the reason for that prediction. Paper B rejects uniqueness as the standard, allows that one model may admit several plausible explanations, and imposes two protocol requirements instead, namely a uniform-attention baseline establishing that attention matters at all on a given dataset, and an adversary trained end-to-end rather than fitted per instance. Judged by its own criteria, Paper B finds that attention distributions do carry task-relevant information. The gap between the papers is therefore definitional and methodological rather than empirical, and it closes only once 'faithful explanation' is fixed to one specific, testable definition."
+}

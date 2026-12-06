@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Whether large language models exhibit true emergent abilities that appear abruptly at a critical scale.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A reports that performance on several few‑shot tasks jumps sharply once a model reaches a certain size, interpreting this as an emergent ability. Paper B shows that when the same tasks are evaluated with linear or continuous metrics, the performance curve is smooth, suggesting the apparent jump is due to the choice of a nonlinear or discontinuous metric. The disagreement therefore stems from differing methodological choices in measuring performance."
+}

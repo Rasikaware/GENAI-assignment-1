@@ -1,0 +1,7 @@
+pair,strategy,gold_conflict_type,model_conflict_type,type_correct,claim_correct,explanation_score,model_conflicting_claim
+pair1,zero_shot,methodological_disagreement,methodological_disagreement,True,,,Whether large language models exhibit true emergent abilities that appear abruptly at a critical scale.
+pair1,few_shot,methodological_disagreement,contradictory_results,False,,,Whether large language models exhibit true emergent abilities that appear only at a critical scale.
+pair2,zero_shot,definition_scope_mismatch,contradictory_results,False,,,Whether attention weights provide meaningful explanations for model predictions.
+pair2,few_shot,definition_scope_mismatch,contradictory_results,False,,,Whether attention weights can be used as meaningful explanations for model predictions.
+pair3,zero_shot,replication_failure,contradictory_results,False,,,Whether MLP-based neural collaborative filtering improves recommendation performance over matrix factorization
+pair3,few_shot,replication_failure,contradictory_results,False,,,Whether using a multi‑layer perceptron to combine user and item embeddings (NCF) yields better recommendation performance than a simple dot product (matrix factorization).
